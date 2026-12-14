@@ -22,7 +22,9 @@ jobs:
 
       - name: Zainstaluj biblioteki
         run: python -m pip install --upgrade requests certifi
-
+      - name: Diagnostyka certyfikatu RCKiK
+        run: |
+          echo | openssl s_client -connect ebilet.rckik.poznan.pl:443 -servername ebilet.rckik.poznan.pl -showcerts 2>&1 | grep -E 'Certificate chain|depth=|verify error|Verify return code|^[[:space:]]*[0-9]+ s:|^[[:space:]]+i:'
       - name: Sprawdź terminy
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
