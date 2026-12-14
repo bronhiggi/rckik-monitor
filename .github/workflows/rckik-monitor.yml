@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Zainstaluj biblioteki
-        run: pip install requests
+        run: python -m pip install --upgrade requests certifi
 
       - name: Sprawdź terminy
         env:
