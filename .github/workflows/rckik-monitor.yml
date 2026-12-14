@@ -33,12 +33,6 @@ jobs:
             openssl x509 -inform DER -in rckik-intermediate.cer -out rckik-intermediate.pem
           fi
           cat "$(python -c 'import certifi; print(certifi.where())')" rckik-intermediate.pem > rckik-ca-bundle.pem
-      - name: Test Telegrama
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python test_telegram.py
       - name: Sprawdź terminy
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
