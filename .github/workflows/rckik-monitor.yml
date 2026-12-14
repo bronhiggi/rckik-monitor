@@ -25,10 +25,20 @@ jobs:
       - name: Diagnostyka certyfikatu RCKiK
         run: |
           echo | openssl s_client -connect ebilet.rckik.poznan.pl:443 -servername ebilet.rckik.poznan.pl -showcerts 2>&1 | grep -E 'Certificate chain|depth=|verify error|Verify return code|^[[:space:]]*[0-9]+ s:|^[[:space:]]+i:'
+      - name: Przygotuj certyfikat SSL
+        run: |
+          if openssl x509 -in rckik-intermediate.cer -out rckik-intermediate.pem 2>/dev/null; then
+            echo "Certyfikat jest w formacie PEM."
+          else
+            openssl x509 -inform DER -in rckik-intermediate.cer -out rckik-intermediate.pem
+          fi
+          cat "$(python -c 'import certifi; print(certifi.where())')" rckik-intermediate.pem > rckik-ca-bundle.pem
+
       - name: Sprawdź terminy
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REQUESTS_CA_BUNDLE: ${{ github.workspace }}/rckik-ca-bundle.pem
         run: python monitor.py
 
       - name: Zapisz stan powiadomień
