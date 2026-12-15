@@ -60,7 +60,7 @@ def main():
         if new:
             new_slots[date] = new
 
-        current_state[date] = sorted(old | set(available))
+        current_state[date] = sorted(set(available))
 
     if new_slots:
         message = "🩸 NOWE TERMINY RCKiK POZNAŃ!\n\n"
