@@ -4,7 +4,7 @@ import os
 import requests
 from pathlib import Path
 
-DATES = ["2026-12-17", "2026-12-21"]
+DATES = ["2026-12-16", "2026-12-17", "2026-12-21", "2026-12-22"]
 
 BRANCH_ID = (
     "94050c1d24aa357dae214dc6846941ff7f1510cb85700bb480c666438ae92adb"
